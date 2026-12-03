@@ -5,6 +5,7 @@ async function releaseFor(app){
  const response=await fetch('https://api.github.com/repos/carlorelli97/'+repos[app]+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}});
  if(!response.ok)throw Error('Release non disponibile');
  const data=await response.json();
+ if(app==='pack' && !/^v?1\.(?:[5-9]|[1-9][0-9])(?:\.|$)|^v?[2-9][0-9]*(?:\.|$)/i.test(data.tag_name||'')) throw Error('Pack 1.0 non è l’aggiornamento richiesto');
  const assets=(data.assets||[]).filter(a=>formats[app].test(a.name)&&a.browser_download_url&&a.size>0);
  if(!assets.length)throw Error('Nessun installer pubblicato');
  return {tag:data.tag_name,asset:assets[0],date:data.published_at};
