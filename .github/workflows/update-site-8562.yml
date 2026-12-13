@@ -1,0 +1,47 @@
+name: Aggiorna sito 8.5.62 e guida
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aggiorna link, versioni e sitemap
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, re
+          guide='<a href="guida-installazione-attivazione.html">Guida</a>'
+          for p in pathlib.Path('.').glob('*.html'):
+              s=p.read_text()
+              orig=s
+              if 'guida-installazione-attivazione.html">Guida</a>' not in s:
+                  s=s.replace('<a href="richiedi-attivazione.html">Richiedi attivazione</a>', guide+'<a href="richiedi-attivazione.html">Richiedi attivazione</a>')
+              s=re.sub(r'assets/downloads\.js(\?v=[^" ]*)?', 'assets/downloads.js?v=20261213-8562', s)
+              if p.name=='windows.html':
+                  s=s.replace('assets/site.css','assets/stile.css').replace('<script src="assets/site.js"></script>','')
+                  s=s.replace('</div><p class="fine">Il programma richiede', '</div><div class="actions"><a class="btn secondary" href="guida-installazione-attivazione.html">Guida installazione e attivazione</a></div><p class="fine">Il programma richiede')
+              if p.name=='index.html':
+                  s=s.replace('Versione attuale 8.5.49','Versione attuale 8.5.62').replace('Versione attuale 3.0.6','Versione attuale 3.0.9').replace('Versione attuale 1.0','Versione attuale 1.14')
+                  s=s.replace('<a class="btn secondary" href="come-funziona.html">Come funziona</a>', '<a class="btn secondary" href="come-funziona.html">Come funziona</a><a class="btn secondary" href="guida-installazione-attivazione.html">Guida installazione e attivazione</a>')
+              if p.name in ('applicazioni.html','richiedi-attivazione.html','scanner.html','pack.html') and 'Guida installazione e attivazione</a>' not in s:
+                  panel='<section class="panel"><h2>Guida installazione e attivazione</h2><p>Installazione Windows dalla 8.5.7, licenza e OTP, Google, Scanner, Pack, notifiche, errori e rollback, passo passo.</p><div class="actions"><a class="btn" href="guida-installazione-attivazione.html">Apri la guida completa</a></div></section>'
+                  s=s.replace('</main>', panel+'</main>') if '</main>' in s else s+panel
+              if s!=orig:
+                  p.write_text(s); print('aggiornato',p.name)
+          pages=['','applicazioni.html','come-funziona.html','funzionalita.html','progetto.html','windows.html','scanner.html','pack.html','guida-installazione-attivazione.html','richiedi-attivazione.html','contatti.html','privacy.html','termini.html']
+          base='https://carlorelli97.github.io/carcode-website/'
+          xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base}{x}</loc><lastmod>2026-12-13</lastmod></url>\n' for x in pages)+'</urlset>\n'
+          pathlib.Path('sitemap.xml').write_text(xml)
+          PY
+          grep -l 'guida-installazione-attivazione' index.html applicazioni.html richiedi-attivazione.html windows.html scanner.html pack.html
+          grep -o 'Versione attuale [^<]*' index.html
+          rm .github/workflows/update-site-8562.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Sito 8.5.62: guida, link download e Licenze, sitemap'
+          git push
