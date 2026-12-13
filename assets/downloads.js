@@ -33,7 +33,7 @@ document.querySelectorAll('[data-carcode-download]').forEach(async el=>{
     const a=document.createElement('a');a.className='btn';a.href=result.asset.browser_download_url;
     a.textContent=app==='windows'?'Scarica CarCode Windows (ZIP completo)':'Scarica ultima versione';
     a.rel='noopener noreferrer';a.setAttribute('download','');
-    const note=app==='windows'&&result.tag==='v8.5.64'?' · Aggiornamento cumulativo dalla 8.5.7 in poi, installazione pulita: non disinstallare; preserva licenze, configurazioni, ordini e dati Google. Correzione bug PDF product, riepilogo immediato conteggi PRIME/STANDARD con Apri/Stampa, storico e ultimo PDF persistenti, chiusura immediata con la X. Pacchetto update piccolo da 712874 byte.':'';
+    const note=app==='windows'&&result.tag==='v8.5.65'?' · Aggiornamento cumulativo dalla 8.5.7 in poi, installazione pulita: non disinstallare; preserva licenze, configurazioni, ordini e dati Google. Correzione bug PDF product, riepilogo immediato conteggi PRIME/STANDARD con Apri/Stampa, storico e ultimo PDF persistenti, chiusura immediata con la X. Pacchetto update piccolo da 712874 byte.':'';
     el.replaceChildren(a,para('Versione '+result.tag.replace(/^v/i,'')+' · '+result.asset.name+note));
   }catch(e){el.replaceChildren(para(networkError));}
 });
