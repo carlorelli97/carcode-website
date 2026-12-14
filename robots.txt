@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://carlorelli97.github.io/carcode-website/sitemap.xml
