@@ -113,3 +113,15 @@ Lo ZIP esclude `.git` e file temporanei, ma include `.nojekyll` e il file di ver
 - Stato attuale: sito solo italiano (`lang="it"`, `og:locale it_IT`, nessun `hreflang`): corretto finché non esistono traduzioni reali; non aggiungere hreflang a pagine inesistenti.
 - Pronto per l'integrazione: testi in HTML statico separati da CSS/JS, un solo foglio di stile, meta/canonical/OG uniformi su tutte le pagine pubbliche.
 - Quando si tradurrà: cartelle `/en/ /fr/ /de/ /es/ /pt/` con le stesse pagine, `lang` e `og:locale` per lingua, `hreflang` reciproci + `x-default`, sitemap con alternates, fallback download identici (le release non cambiano per lingua), revisione madrelingua prima della pubblicazione. Cataloghi app già preparati a parte (it/en/fr/de/es/pt) non sono ancora integrati nelle build.
+
+
+## Struttura a due rami Classic / Hybrid (2026-12-17)
+
+Il sito è organizzato in **due rami permanenti**, che partono dalla home:
+
+- **Home (`index.html`)**: in alto, subito dopo l’intestazione, la scelta tra i due rami (pannelli «CarCode Classic» e «CarCode Hybrid»). Da lì si entra in ciascun ramo.
+- **Ramo Classic**: le pagine originali delle app — `applicazioni.html` (panoramica del ramo), `windows.html`, `scanner.html`, `pack.html`. Ogni pagina app porta il badge «Ramo Classic» e il collegamento per passare al ramo Hybrid; la voce «Hybrid» è presente nella navigazione di tutte le pagine.
+- **Ramo Hybrid**: `hybrid.html` è la home del ramo. Pagine dedicate: `windows-hybrid.html`, `scanner-hybrid.html`, `pack-hybrid.html`, `supervisor-hybrid.html`. Ogni pagina Hybrid porta il badge «Ramo Hybrid», la navigazione interna del ramo e il collegamento per tornare al ramo Classic.
+- **Pagine condivise** (comuni ai due rami, non duplicate): `attivatore.html`, `richiedi-attivazione.html` (Licenze), `privacy.html`, `termini.html`, `contatti.html`, `come-funziona.html`, `come-si-inizia.html`, `destinatari.html`, `funzionalita.html`, `progetto.html`, `guida-installazione-attivazione.html`.
+
+**Regola permanente**: ogni futura modifica al sito deve mantenere entrambi i rami. La parte Hybrid (home del ramo e pagine app) non deve sparire quando le pagine cambiano: se si rigenera o si riscrive una pagina, vanno conservati la scelta dei rami in home, i badge di ramo, le navigazioni dei due rami e i collegamenti incrociati Classic ↔ Hybrid. Le icone Hybrid sono quelle ufficiali con base rossa (mai ridisegnate) e le immagini pubblicate sono solo schermate reali delle app.
