@@ -100,13 +100,21 @@ Lo ZIP esclude `.git` e file temporanei, ma include `.nojekyll` e il file di ver
 5. Allineare eventuali riferimenti in-app a dominio, privacy, termini e assistenza con le versioni pubblicate.
 
 
-## Coerenza versioni pubblicate (audit locale 2026-12-14, non pubblicato)
+## Coerenza versioni pubblicate (audit storico 2026-12-14; superato dall’allineamento del 17 dicembre 2026)
 
 - Versioni mostrate sul sito = ultime pubblicate: Windows **8.5.67**, Scanner **3.0.10**, Pack **1.17**. Nessuna versione locale non pubblicata (8.5.66 / 3.0.11 / 1.16) deve comparire nelle pagine finché Carlo non autorizza la pubblicazione.
 - Ogni pulsante download ha un fallback statico alla release pubblicata (funziona senza JavaScript e se l'API GitHub non risponde); `assets/downloads.js` aggiorna pulsante/versione solo da una release Latest verificata e conserva il fallback in caso di errore.
 - Pack non è più descritto come «in sviluppo / nessun download»: è pubblicato e in collaudo su postazioni reali, senza promettere prova reale completata. Attivatore resta riservato, senza download pubblico.
 - Lo ZIP Windows contiene sia aggiornamento cumulativo da 8.5.7 in poi sia installazione pulita: il sito non deve dire che la prima installazione non è disponibile.
 - Licenze preservate ovunque: voce in navigazione, 3 anni gratuiti, poi 150 €/anno, limiti dispositivi.
+
+## Allineamento del 17 dicembre 2026
+
+- Windows Classic pubblicato: **8.5.49**, verificato nella release Latest. Le versioni Classic 8.5.62–8.5.67 non sono più disponibili; 8.5.84 Classic è locale. La build distinta `8.5.84-hybrid.5` risulta nel repository privato Hybrid, con accesso riservato.
+- Google ospita l’archivio ordini completo dell’azienda, da cui Scanner e Pack ricevono gli ordini anche a Windows spento.
+- Scanner Classic conferma tramite server; conferma locale immediata e coda offline appartengono a Scanner Hybrid.
+- Guida chiusura in sequenza: solo Pack Hybrid, non Pack Classic 1.17.
+- Attivatore unico blu 3.7.9: distinzione dispositivi Classic/Hybrid prevista per la prossima firma unica, non ancora attiva.
 
 ## i18n readiness (sito)
 
