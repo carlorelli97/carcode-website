@@ -17,3 +17,9 @@ code{background:#0a1220;border:1px solid var(--line);border-radius:5px;padding:1
 @media(max-width:760px){.cards.two{grid-template-columns:1fr}.scene img{height:250px}.demo-top{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.progress i{transition:none}}
 @media print{header,footer,.demo-controls,.actions{display:none!important}body{background:#fff;color:#111}.panel,table{background:#fff;color:#111}.panel p,td,.lead,.muted{color:#333}}
+
+/* Zona Hybrid */
+.app-icon{width:76px;height:76px;border-radius:18px;border:1px solid var(--line);background:#0a1220;margin-bottom:14px}
+.icon-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.icon-row img{width:64px;height:64px;border-radius:15px;border:1px solid var(--line)}
+.shot-phone{max-width:430px;margin:0 auto}
